@@ -22,6 +22,8 @@ __all__ = [
     "FaceDenseLandmarks",
     "MeshLandmarks",
     "FaceMesh",
+    "Pose",
+    "FacePose",
     "GazePoint",
     "GazeData",
     "GazeScreen",
@@ -153,6 +155,32 @@ class MeshLandmarks(TypedDict):
 
 # Per-face list of 3D mesh landmark results.
 FaceMesh = list[MeshLandmarks]
+
+
+class Pose(TypedDict):
+    """Head pose Euler angles in degrees (6DRepNet convention).
+
+    The angles decompose the regressed 3x3 rotation matrix as
+    ``pitch = atan2(R[2,1], R[2,2])``,
+    ``yaw = atan2(-R[2,0], sqrt(R[0,0]^2 + R[1,0]^2))`` and
+    ``roll = atan2(R[1,0], R[0,0])``, equivalently
+    ``R = Rz(roll) @ Ry(yaw) @ Rx(pitch)`` with the standard right-handed
+    elementary rotations. ``R`` is not returned; it can be rebuilt from the
+    three angles with that formula. Orientation semantics verified on real
+    face crops: positive pitch looks up, positive yaw turns the face toward
+    the image left, and positive roll tilts clockwise in the image.
+    """
+
+    # head pitch; positive tilts the head back to look up
+    pitch: float
+    # head yaw; positive turns the face toward the image left
+    yaw: float
+    # head roll; positive tilts the head clockwise in the image
+    roll: float
+
+
+# Per-face list of head pose results, aligned by index with face_detection.
+FacePose = list[Pose]
 
 
 class GazePoint(TypedDict):

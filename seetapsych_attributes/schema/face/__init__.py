@@ -10,6 +10,7 @@ from . import gaze_screen as gaze_screen
 from . import heart_rate as heart_rate
 from . import landmarks as landmarks
 from . import mesh as mesh
+from . import pose as pose
 from . import selection as selection
 
 __all__ = [
@@ -23,5 +24,6 @@ __all__ = [
     "heart_rate",
     "landmarks",
     "mesh",
+    "pose",
     "selection",
 ]

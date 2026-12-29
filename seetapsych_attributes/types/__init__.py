@@ -18,6 +18,7 @@ from .face import (
     FaceHeartRate,
     FaceLandmarks,
     FaceMesh,
+    FacePose,
     FaceSelection,
     GazeData,
     GazePoint,
@@ -25,6 +26,7 @@ from .face import (
     HeartRate,
     Landmarks,
     MeshLandmarks,
+    Pose,
     Selection,
 )
 from .head import (
@@ -53,6 +55,8 @@ __all__ = [
     "FaceDenseLandmarks",
     "MeshLandmarks",
     "FaceMesh",
+    "Pose",
+    "FacePose",
     "GazePoint",
     "GazeData",
     "GazeScreen",
@@ -98,6 +102,8 @@ class Report(TypedDict, total=False):
     face_feature: FaceFeature
     # per-face 468-point 3D mesh (1404 normalized floats)
     face_mesh: FaceMesh
+    # per-face head pose Euler angles in degrees (pitch, yaw, roll)
+    face_pose: FacePose
     # per-face per-eye screen-space + camera-space point-of-gaze coordinates
     face_gaze_screen: FaceGazeScreen
     # heart rate in BPM, present when buffered

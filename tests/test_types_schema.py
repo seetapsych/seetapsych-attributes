@@ -66,6 +66,9 @@ from seetapsych_attributes.schema.face import (
     mesh as face_mesh_mod,
 )
 from seetapsych_attributes.schema.face import (
+    pose as face_pose_mod,
+)
+from seetapsych_attributes.schema.face import (
     selection as face_sel_mod,
 )
 from seetapsych_attributes.schema.head import (
@@ -169,6 +172,7 @@ SCHEMA_KEY_TO_TD_TYPE: dict[str, Any] = {
     "face/expression": td_types.FaceExpression,
     "face/dense_landmarks": td_types.FaceDenseLandmarks,
     "face/mesh": td_types.FaceMesh,
+    "face/pose": td_types.FacePose,
     "face/gaze_screen": td_types.FaceGazeScreen,
     "face/heart_rate": td_types.FaceHeartRate,
     "face/dimensional_affect": td_types.FaceDimensionalAffect,
@@ -189,6 +193,7 @@ INNER_CLASS_PAIRS: list[tuple[str, type[BaseModel], type]] = [
     ("Expression", face_expr_mod.Expression, td_types.Expression),
     ("DenseLandmarks", face_dense_lm_mod.DenseLandmarks, td_types.DenseLandmarks),
     ("MeshLandmarks", face_mesh_mod.MeshLandmarks, td_types.MeshLandmarks),
+    ("Pose", face_pose_mod.Pose, td_types.Pose),
     ("GazePoint", face_gaze_mod.GazePoint, td_types.GazePoint),
     ("GazeData", face_gaze_mod.GazeData, td_types.GazeData),
     ("GazeScreen", face_gaze_mod.GazeScreen, td_types.GazeScreen),

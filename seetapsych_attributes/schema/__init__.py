@@ -14,6 +14,7 @@ schema: dict[str, type[BaseModel]] = {
     "face/dense_landmarks": face.dense_landmarks.Report,
     "face/feature": face.feature.Report,
     "face/mesh": face.mesh.Report,
+    "face/pose": face.pose.Report,
     "face/gaze_screen": face.gaze_screen.Report,
     "face/heart_rate": face.heart_rate.Report,
     "face/dimensional_affect": face.dimensional_affect.Report,
